@@ -108,8 +108,12 @@ public sealed class OverlayForm : Form
 
     // --- Donnees -----------------------------------------------------------------
 
-    private List<Reading> Select(Snapshot snapshot) =>
-        snapshot.Filter(_config.Metrics).Readings.Where(r => r.Value is not null || r.Text is not null).ToList();
+    private List<Reading> Select(Snapshot snapshot) => Select(snapshot, _config.Metrics);
+
+    /// <summary>Les capteurs sans valeur sont masques, mais pas les lignes FPS : hors jeu elles
+    /// affichent « — », sinon les mesures suivantes remontent a leur place et l'overlay saute.</summary>
+    public static List<Reading> Select(Snapshot snapshot, IReadOnlyList<string> metrics) =>
+        snapshot.Filter(metrics).Readings.Where(r => r.Group == Group.Fps || r.Value is not null || r.Text is not null).ToList();
 
     /// <summary>Remplace les mesures affichees et redimensionne la fenetre si besoin.</summary>
     public void Apply(Snapshot snapshot)

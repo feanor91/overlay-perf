@@ -28,6 +28,7 @@ public sealed class PresentMonSource : IDisposable
         "Discord.exe", "steamwebhelper.exe", "Spotify.exe", "Code.exe", "WindowsTerminal.exe",
         "NVIDIA Overlay.exe", "GameBar.exe", "GameBarFTServer.exe", "Teams.exe", "ms-teams.exe",
         "OverlayPerf.exe", "LibreHardwareMonitor.exe", "PresentMon.exe",
+        "claude.exe", "Greenshot.exe", "logioptionsplus.exe", "gamingservicesui.exe", "PickerHost.exe",
     ];
 
     /// <summary>Frequence de verification de l'application au premier plan : assez rapide pour
@@ -186,6 +187,8 @@ public sealed class PresentMonSource : IDisposable
                 // d'attendre. On y va tout de suite, avec le compteur d'essais remis a zero.
                 _retargeting = false;
                 attempt = 0;
+                // Apres la fin de lecture : ni nom d'application ni centiles de l'ancienne cible.
+                _tracker.Reset();
                 continue;
             }
             // Sortie spontanee : PresentMon ne s'arrete jamais de lui-meme en fonctionnement normal.

@@ -111,6 +111,18 @@ public class FrameTimeTrackerTests
     }
 
     [Fact]
+    public void HorsJeu_LesLignesFpsRestentDansLOverlay()
+    {
+        var snapshot = new OverlayPerf.Models.Snapshot(
+        [
+            new() { Key = "fps.current", Label = "FPS", Group = OverlayPerf.Models.Group.Fps, Kind = OverlayPerf.Models.Kind.Fps },
+            new() { Key = "fan.absent", Label = "Fan", Group = OverlayPerf.Models.Group.Fan, Kind = OverlayPerf.Models.Kind.Fan },
+        ]);
+        var lines = OverlayPerf.Ui.OverlayForm.Select(snapshot, ["fps.current", "fan.absent"]);
+        Assert.Equal("fps.current", Assert.Single(lines).Key);
+    }
+
+    [Fact]
     public void SansColonneFrameType_MultiplicateurAbsent()
     {
         var tracker = Tracker();
